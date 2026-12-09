@@ -1,9 +1,30 @@
 {
-  "name": "agent-skill-routing-system",
+  "name": "agent-skill-router-mcp",
   "version": "1.0.0",
-  "description": "Production-grade agentic skill orchestration system for OpenCode",
+  "description": "MCP stdio bridge and routing system for agent-skill-router",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": {
+    "skill-router-mcp": "./skill-router-mcp.js"
+  },
+  "files": [
+    "skill-router-mcp.js",
+    "skill-router-api.md",
+    "README.md",
+    "dist/**/*"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paulpas/agent-skill-router.git",
+    "directory": "agent-skill-routing-system"
+  },
+  "homepage": "https://github.com/paulpas/agent-skill-router#readme",
+  "bugs": {
+    "url": "https://github.com/paulpas/agent-skill-router/issues"
+  },
   "scripts": {
     "build": "tsc --project tsconfig.json",
     "watch": "tsc --watch --project tsconfig.json",
@@ -15,7 +36,8 @@
     "test": "jest --runInBand",
     "test:unit": "jest --testPathPatterns='src/**/*.test.ts'",
     "test:integration": "jest --testPathPatterns='src/**/*.integration.test.ts'",
-    "test:coverage": "jest --coverage --coverageReporters=text --coverageReporters=lcov --coverageReporters=json-summary"
+    "test:coverage": "jest --coverage --coverageReporters=text --coverageReporters=lcov --coverageReporters=json-summary",
+    "test:mcp": "node tests/mcp-stdio-smoke.mjs"
   },
   "keywords": [
     "agentic",

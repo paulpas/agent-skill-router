@@ -1,0 +1,23 @@
+name: agent-skill-router
+version: 1.0.0
+description: MCP skill router for agent-skill-router (routes tasks to relevant skills via route_to_skill)
+type: hybrid
+targets:
+  - vscode
+  - claude
+  - cursor
+  - codex
+  - opencode
+dependencies:
+  mcp:
+    - name: skill-router
+      registry: false
+      transport: stdio
+      command: npx
+      args: ["-y", "agent-skill-router-mcp@1.0.0"]
+      env:
+        SKILL_ROUTER_URL: "http://localhost:3000"
+        SKILL_ROUTER_SYNC_API_DOC: "false"
+      tools:
+        - route_to_skill
+        - list_skills

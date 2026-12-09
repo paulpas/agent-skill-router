@@ -2,6 +2,20 @@
 
 Production-grade agentic skill orchestration for OpenCode. Routes tasks to the right skill using semantic embeddings + LLM ranking, then executes via MCP tools.
 
+## APM Package (MCP bridge)
+
+This directory contains the MCP stdio bridge (`skill-router-mcp.js`) used by the APM package manifest at repo root.
+
+- Package name: `agent-skill-router-mcp` (publishable MCP bridge package)
+- Binary: `skill-router-mcp` (`npx -y agent-skill-router-mcp@1.0.0`)
+- APM configures MCP client wiring only; it does not start the HTTP backend.
+
+Install via APM from repo root:
+
+```bash
+apm install paulpas/agent-skill-router
+```
+
 ## Overview
 
 - **Routes Tasks Semantically** — OpenAI embeddings + cosine similarity finds top-K candidate skills; `gpt-4o-mini` ranks and explains the final selection

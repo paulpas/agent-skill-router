@@ -63,6 +63,61 @@ cd agent-skill-router
 
 ---
 
+## Install via Microsoft APM (Agent Package Manager)
+
+This repository can be installed as a Microsoft APM package to configure the MCP stdio bridge for supported MCP clients.
+
+**Important:** APM configures MCP client wiring only. It does **not** start the skill-router backend Docker service, and it does **not** manage API keys.
+
+### Prerequisites
+
+- Skill-router backend running and reachable (default: `http://localhost:3000`)
+- Backend/API configuration completed as documented in [Routing System Docs](./agent-skill-routing-system/README.md)
+
+Start the backend:
+
+```bash
+./scripts/start-skill-router.sh
+# or follow Docker instructions in ./agent-skill-routing-system/README.md
+```
+
+Verify backend health:
+
+```bash
+curl http://localhost:3000/health
+```
+
+### Install
+
+```bash
+# From GitHub
+apm install paulpas/agent-skill-router
+
+# Or from a local checkout
+apm install .
+```
+
+APM will configure an MCP stdio server named `skill-router` that runs:
+
+```bash
+npx -y agent-skill-router-mcp@1.0.0
+```
+
+The package manifest sets:
+- `SKILL_ROUTER_URL=http://localhost:3000` (default backend URL)
+- `SKILL_ROUTER_SYNC_API_DOC=false` (safer default for packaged MCP runs)
+
+If your backend runs on a different URL, configure the environment for the MCP server in your client/APM runtime as needed.
+
+### Verify MCP integration
+
+After install/restart of your MCP client:
+- Confirm the `skill-router` MCP server is configured
+- Call the `route_to_skill` tool with a task description
+- If the backend is not running, the MCP tool will return an actionable connection error; start the backend and retry
+
+---
+
 ## How It Works
 
 The skill router is an **MCP (Model Context Protocol) server** that routes tasks to the most relevant skills using:
