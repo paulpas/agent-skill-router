@@ -116,6 +116,40 @@ After install/restart of your MCP client:
 - Call the `route_to_skill` tool with a task description
 - If the backend is not running, the MCP tool will return an actionable connection error; start the backend and retry
 
+### Backend runtime config (no-clone friendly)
+
+Two different files are easy to confuse:
+
+| File | Consumed by | Purpose |
+|------|-------------|---------|
+| `install-skill-router.conf` | `./install-skill-router.sh --config ...` | **Installer-script** config. The script turns it into `docker run` arguments. The ASR runtime never reads it, and it must **not** be passed as a Docker `--env-file`. |
+| `skill-router.env.example` → `skill-router.env` | `docker run --env-file ./skill-router.env` | **Docker runtime env-file** for the ASR backend container. A comprehensive template of the real runtime env vars the backend reads (grouped, with defaults and source files noted). |
+
+No-clone-friendly backend run, using placeholders only (no local absolute paths required):
+
+```bash
+# 1) Copy/download the runtime env template, then edit values
+cp skill-router.env.example skill-router.env
+#    (or download it directly from the repository, then edit)
+$EDITOR skill-router.env
+
+# 2) Start the backend container with the env-file
+docker run -d --name skill-router \
+  --add-host host.docker.internal:host-gateway \
+  -p 3000:3000 \
+  --env-file ./skill-router.env \
+  <skill-router-image>
+
+# 3) Verify health
+curl http://localhost:3000/health
+```
+
+- `<skill-router-image>` must be a published/available image. A local build is also possible when the source is available (see the Docker instructions in [Routing System Docs](./agent-skill-routing-system/README.md)).
+- `skill-router.env` is gitignored; only the `.example` template is committed. Never commit real secrets.
+- The template lists only vars the backend actually reads via `process.env`. Some installer names differ from runtime names (e.g. `LLAMACPP_URL` → `LLAMACPP_BASE_URL`, `GITHUB_ENABLED` → `GITHUB_SKILLS_ENABLED`, `SYNC_INTERVAL` → `SKILL_SYNC_INTERVAL`); the runtime reads the right-hand names.
+
+> Note: `scripts/start-skill-router.sh` is a local/dev convenience script with hardcoded assumptions (e.g. image name and skills path). It is not a portable, no-clone launcher.
+
 ---
 
 ## How It Works

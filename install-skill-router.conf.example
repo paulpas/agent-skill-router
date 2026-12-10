@@ -6,6 +6,14 @@
 # To use: ./install-skill-router.sh --config install-skill-router.conf
 #
 # ─────────────────────────────────────────────────────────────────────────────
+# ⚠ INSTALLER CONFIG — NOT A RUNTIME ENV FILE
+#
+#   • This file is consumed ONLY by ./install-skill-router.sh --config ...
+#   • It is NOT read by the ASR backend runtime.
+#   • Do NOT pass this file to `docker run --env-file` for the ASR backend.
+#   • For backend container runtime env vars, use skill-router.env.example
+#     (a Docker --env-file consumed by `docker run --env-file skill-router.env`).
+# ─────────────────────────────────────────────────────────────────────────────
 # Required API Configuration
 # ─────────────────────────────────────────────────────────────────────────────
 
